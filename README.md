@@ -6,7 +6,11 @@ Served by GitHub Pages at https://hellobrainbrawl.github.io:
 - `/privacy.html` Privacy Policy
 - `/terms.html` Terms of Service
 - `/app-ads.txt` the ad companies allowed to sell the app's ads (AdMob and its partners check it)
+- `/app-status.json` the app's force update: the oldest version still allowed (min_version) and the newest in the store (latest_version), per platform
 
 These pages are generated from the app's in-app legal text and must stay identical to it.
 app-ads.txt is copied from the app repo (scripts/legal-site/app-ads.txt).
 Do not edit the HTML by hand: change the text in the app, regenerate, and push.
+
+app-status.json is the one file edited here by hand (the generator only creates it when it is missing).
+Raise min_version only once that version has been live in its store for a day. See docs/force-update.md in the app repo.
