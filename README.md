@@ -5,6 +5,7 @@ Served by GitHub Pages at https://hellobrainbrawl.github.io:
 - `/` support page (contact + links)
 - `/privacy.html` Privacy Policy
 - `/terms.html` Terms of Service
+- `/delete-account.html` how to delete an account (Google Play's account deletion rule; the Data safety form links here)
 - `/app-ads.txt` the ad companies allowed to sell the app's ads (AdMob and its partners check it)
 - `/app-status.json` the app's force update: the oldest version still allowed (min_version) and the newest in the store (latest_version), per platform
 
