@@ -3,13 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brain Brawl · Support</title>
-<meta name="description" content="Brain Brawl support, privacy policy and terms of service.">
+<title>Brain Brawl · Quick brain games against your friends</title>
+<meta name="description" content="Brain Brawl is a mobile game of quick brain challenges you play live against your friends: 18 games, rooms you join with a code, and a new puzzle every day.">
 <link rel="icon" type="image/png" href="icon.png">
+<link rel="canonical" href="https://brainbrawl.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Brain Brawl">
+<meta property="og:title" content="Brain Brawl: quick brain games against your friends">
+<meta property="og:description" content="Brain Brawl is a mobile game of quick brain challenges you play live against your friends: 18 games, rooms you join with a code, and a new puzzle every day.">
+<meta property="og:url" content="https://brainbrawl.app/">
+<meta property="og:image" content="https://brainbrawl.app/images/banner.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-:root { --bg: #ffffff; --text: #1f2937; --muted: #6b7280; --line: #e5e7eb; --link: #c2416b; }
+:root { --bg: #ffffff; --text: #1f2937; --muted: #6b7280; --line: #e5e7eb; --link: #c2416b;
+  --card: #f9fafb; --chip: #fde7ef; --chip-text: #a3264f; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #111318; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a; --link: #ed93b1; }
+  :root { --bg: #111318; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a; --link: #ed93b1;
+    --card: #181b22; --chip: #3a1d29; --chip-text: #f4c0d1; }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -37,6 +49,27 @@ li { margin: 6px 0; }
 .links a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
   color: var(--text); text-decoration: none; font-weight: 600; }
 footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 40px; color: var(--muted); font-size: 14px; }
+footer p { margin: 4px 0; }
+.home-hero { text-align: center; padding: 28px 0 4px; }
+.banner { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 500; border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.18); }
+.home-hero h1 { font-size: 36px; margin: 26px 0 6px; }
+.tagline { color: var(--muted); font-size: 18px; margin: 0; }
+.soon { display: inline-block; margin: 16px 0 0; padding: 6px 14px; border-radius: 999px;
+  background: var(--chip); color: var(--chip-text); font-size: 14px; font-weight: 600; }
+.lead { font-size: 17px; }
+.features { list-style: none; padding: 0; margin: 22px 0 8px; display: grid; gap: 16px;
+  grid-template-columns: repeat(3, 1fr); }
+.feature { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.feature img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 10px; }
+.feature h3 { font-size: 17px; line-height: 1.3; margin: 14px 0 4px; }
+.feature p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+@media (max-width: 640px) {
+  .home-hero h1 { font-size: 30px; }
+  .features { grid-template-columns: 1fr; }
+  .feature { display: grid; grid-template-columns: 38% 1fr; gap: 14px; align-items: center; }
+  .feature h3 { margin-top: 0; }
+}
 </style>
 </head>
 <body>
@@ -45,19 +78,41 @@ footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 40
   <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-account.html">Delete account</a></nav>
 </div></header>
 <main class="wrap">
-<div class="hero">
-  <img src="icon.png" width="96" height="96" alt="Brain Brawl app icon">
+<div class="home-hero">
+  <img class="banner" src="images/banner.webp" width="1024" height="500" alt="Brain Brawl: who is the smartest? You against a friend.">
   <h1>Brain Brawl</h1>
-  <p>Quick brain games you play against your friends.</p>
+  <p class="tagline">Quick brain games you play against your friends.</p>
+  <p class="soon">Coming soon to Google Play and the App Store</p>
 </div>
+<h2>What is Brain Brawl?</h2>
+<p class="lead">Brain Brawl is a free-to-download mobile game of quick brain challenges: speed, memory, logic and maths. Make a room, share its code with your friends, and everyone plays the same puzzle on the same clock. The highest score takes the bragging rights.</p>
+<ul class="features">
+  <li class="feature">
+    <img src="images/shot-room.webp" width="540" height="960" loading="lazy" alt="A multiplayer room showing its code, with Copy and Share buttons">
+    <div><h3>Challenge your friends</h3><p>Create a room and share its code. Up to 4 players get the same puzzle at the same time, live.</p></div>
+  </li>
+  <li class="feature">
+    <img src="images/shot-games.webp" width="540" height="960" loading="lazy" alt="The games list, grouped into speed, judgement, calculation and observation">
+    <div><h3>18 quick brain games</h3><p>Speed, memory, logic and maths, in rounds of a minute or two. Easy to learn, hard to master.</p></div>
+  </li>
+  <li class="feature">
+    <img src="images/shot-daily.webp" width="540" height="960" loading="lazy" alt="The daily puzzle screen with the day’s challenge">
+    <div><h3>A new puzzle every day</h3><p>Everyone plays the same game each day, and the daily standings show who came out on top.</p></div>
+  </li>
+</ul>
+<h2>Support</h2>
+<p>For help with your account, purchases or anything else, email <a href="mailto:brainbrawlsupport@gmail.com">brainbrawlsupport@gmail.com</a>. You can also use Contact support in the Settings of the app.</p>
+<h2>Emails from Brain Brawl</h2>
+<p>We only email you about your account, and only when you ask: a link to confirm your email address when you sign up, and a code when you reset your password. These emails come from <strong>noreply@brainbrawl.app</strong>. We do not send newsletters or ads by email.</p>
 <ul class="links">
   <li><a href="privacy.html">Privacy Policy</a></li>
   <li><a href="terms.html">Terms of Service</a></li>
   <li><a href="delete-account.html">Delete your account</a></li>
 </ul>
-<h2>Support</h2>
-<p>For help with your account, purchases or anything else, email <a href="mailto:brainbrawlsupport@gmail.com">brainbrawlsupport@gmail.com</a>. You can also use Contact support in the Settings of the app.</p>
 </main>
-<footer><div class="wrap">Questions? Email <a href="mailto:brainbrawlsupport@gmail.com">brainbrawlsupport@gmail.com</a>.</div></footer>
+<footer><div class="wrap">
+  <p>Questions? Email <a href="mailto:brainbrawlsupport@gmail.com">brainbrawlsupport@gmail.com</a>.</p>
+  <p>© 2026 Sacchirro Studio</p>
+</div></footer>
 </body>
 </html>

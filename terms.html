@@ -7,9 +7,11 @@
 <meta name="description" content="The terms that govern your use of Brain Brawl.">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
-:root { --bg: #ffffff; --text: #1f2937; --muted: #6b7280; --line: #e5e7eb; --link: #c2416b; }
+:root { --bg: #ffffff; --text: #1f2937; --muted: #6b7280; --line: #e5e7eb; --link: #c2416b;
+  --card: #f9fafb; --chip: #fde7ef; --chip-text: #a3264f; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #111318; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a; --link: #ed93b1; }
+  :root { --bg: #111318; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a; --link: #ed93b1;
+    --card: #181b22; --chip: #3a1d29; --chip-text: #f4c0d1; }
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -37,6 +39,27 @@ li { margin: 6px 0; }
 .links a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
   color: var(--text); text-decoration: none; font-weight: 600; }
 footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 40px; color: var(--muted); font-size: 14px; }
+footer p { margin: 4px 0; }
+.home-hero { text-align: center; padding: 28px 0 4px; }
+.banner { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 500; border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.18); }
+.home-hero h1 { font-size: 36px; margin: 26px 0 6px; }
+.tagline { color: var(--muted); font-size: 18px; margin: 0; }
+.soon { display: inline-block; margin: 16px 0 0; padding: 6px 14px; border-radius: 999px;
+  background: var(--chip); color: var(--chip-text); font-size: 14px; font-weight: 600; }
+.lead { font-size: 17px; }
+.features { list-style: none; padding: 0; margin: 22px 0 8px; display: grid; gap: 16px;
+  grid-template-columns: repeat(3, 1fr); }
+.feature { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.feature img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 10px; }
+.feature h3 { font-size: 17px; line-height: 1.3; margin: 14px 0 4px; }
+.feature p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+@media (max-width: 640px) {
+  .home-hero h1 { font-size: 30px; }
+  .features { grid-template-columns: 1fr; }
+  .feature { display: grid; grid-template-columns: 38% 1fr; gap: 14px; align-items: center; }
+  .feature h3 { margin-top: 0; }
+}
 </style>
 </head>
 <body>
@@ -46,7 +69,7 @@ footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 40
 </div></header>
 <main class="wrap">
 <h1>Terms of Service</h1>
-<p class="updated">Last updated: 10 December 2026</p>
+<p class="updated">Last updated: 15 December 2026</p>
 <p>These Terms of Service (the &quot;Terms&quot;) govern your use of the Brain Brawl mobile game and any related services we provide (together, the &quot;Service&quot;). The Service is operated by Brain Brawl (&quot;we&quot;, &quot;us&quot; or &quot;our&quot;). By creating an account, making a purchase or otherwise using the Service, you agree to these Terms and to our Privacy Policy. If you do not agree, please do not use the Service.</p>
 <h2>Eligibility</h2>
 <p>You must be at least 13 years old to use the Service, or older if a higher minimum age applies where you live. If you are under the age of majority in your country, you may only use the Service with the permission of a parent or legal guardian, who agrees to these Terms on your behalf.</p>
@@ -104,6 +127,9 @@ footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 40
 <h2>Contact Us</h2>
 <p>If you have any questions about these Terms, please contact us at <a href="mailto:brainbrawlsupport@gmail.com">brainbrawlsupport@gmail.com</a> or through the Contact support option in Settings.</p>
 </main>
-<footer><div class="wrap">Questions? Email <a href="mailto:brainbrawlsupport@gmail.com">brainbrawlsupport@gmail.com</a>.</div></footer>
+<footer><div class="wrap">
+  <p>Questions? Email <a href="mailto:brainbrawlsupport@gmail.com">brainbrawlsupport@gmail.com</a>.</p>
+  <p>© 2026 Sacchirro Studio</p>
+</div></footer>
 </body>
 </html>

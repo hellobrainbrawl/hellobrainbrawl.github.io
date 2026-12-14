@@ -1,5 +1,5 @@
 # app-ads.txt for Brain Brawl: the ad companies allowed to sell the ads shown in the app.
-# Served at https://hellobrainbrawl.github.io/app-ads.txt, copied there by scripts/legal-site/build.ts.
+# Served at https://brainbrawl.app/app-ads.txt, copied there by scripts/legal-site/build.ts.
 # Each company's lines come from its own dashboard. When a company changes its list, paste its full list again.
 
 OWNERDOMAIN=hellobrainbrawl.github.io
