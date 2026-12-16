@@ -7,7 +7,7 @@ OWNERDOMAIN=brainbrawl.app
 # Google AdMob (AdMob → Apps → app-ads.txt)
 google.com, pub-6504734794453827, DIRECT, f08c47fec0942fa0
 
-# Unity Ads (Unity dashboard → Settings → Organization → App-ads.txt → Show full list, 2026-11-18)
+# Unity Ads (Unity dashboard → Settings → Organization → App-ads.txt → Show full list, 2026-11-18; undertone.com 4325 added 2026-12-16, the one line the dashboard then said was missing)
 media.net, 8CUSC3UJ7, RESELLER
 media.net, 8CUUQ286L, RESELLER
 media.net, 8CU9B72O6, RESELLER
@@ -22,6 +22,7 @@ improvedigital.com, 2464, RESELLER
 onlinemediasolutions.com, 23120, RESELLER, b3868b187e4b6402
 brightcom.com, 23120, RESELLER
 undertone.com, 4108, RESELLER
+undertone.com, 4325, RESELLER
 unity.com, 163820164, DIRECT, 96cabb5fbdde37a7
 bigo.sg, adidz3dyfp, RESELLER
 monetrix.ai, 10761, RESELLER
