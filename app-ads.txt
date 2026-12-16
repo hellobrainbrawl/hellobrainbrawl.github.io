@@ -2,7 +2,7 @@
 # Served at https://brainbrawl.app/app-ads.txt, copied there by scripts/legal-site/build.ts.
 # Each company's lines come from its own dashboard. When a company changes its list, paste its full list again.
 
-OWNERDOMAIN=hellobrainbrawl.github.io
+OWNERDOMAIN=brainbrawl.app
 
 # Google AdMob (AdMob → Apps → app-ads.txt)
 google.com, pub-6504734794453827, DIRECT, f08c47fec0942fa0
