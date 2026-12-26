@@ -228,6 +228,27 @@ button { font: inherit; color: inherit; }
   .game-list p { font-size: 15px; }
 }
 
+/* ------------------------------------------------------------ What's coming */
+
+.more { padding-block: clamp(56px, 7vw, 92px); background: linear-gradient(105deg, #ffd24d, #ffb52a 60%, #ff9d1c); color: #33210a; }
+.more .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 36px clamp(32px, 6vw, 80px); }
+.more p { max-width: 32em; margin-top: 16px; font-size: 18px; font-weight: 500; }
+.more a { color: inherit; font-weight: 700; }
+.more a:hover { text-decoration-thickness: 2px; }
+.more a:focus-visible { outline-color: var(--ink); }
+.more ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.6vw, 20px); margin: 0; padding: 0; list-style: none; text-align: center; }
+/* Solid for the games that exist, dashed for the ones to come. */
+.more li { display: grid; align-content: center; gap: 6px; aspect-ratio: 1 / 1.12; padding: 8px; border: 3px dashed rgba(51, 33, 10, 0.55); border-radius: 28px; }
+.more li:first-child { border: 0; background: #fff; box-shadow: 0 5px 0 var(--amber-edge), 0 16px 28px rgba(120, 66, 0, 0.25); }
+.more b { font: 400 clamp(38px, 5.4vw, 70px)/1 var(--display); }
+.more span { font-size: clamp(14px, 1.3vw, 17px); font-weight: 700; line-height: 1.25; }
+@media (max-width: 860px) {
+  .more .wrap { grid-template-columns: minmax(0, 1fr); }
+  .more ol { max-width: 520px; }
+  .more b { font-size: clamp(38px, 11vw, 64px); }
+  .more li { border-radius: 22px; }
+}
+
 /* ------------------------------------------------------------ Solo */
 
 .solo { background: var(--navy); color: #fff; }
