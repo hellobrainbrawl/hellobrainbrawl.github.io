@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brain Brawl · Quick brain games against your friends</title>
 <meta name="description" content="Brain Brawl is a mobile game of quick brain challenges you play live against your friends: 18 games, rooms you join with a code, and a new puzzle every day.">
+<meta name="theme-color" content="#8f1a74">
 <link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=fc09d5fb">
 <link rel="canonical" href="https://brainbrawl.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Brain Brawl">
@@ -16,99 +21,202 @@
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-:root { --bg: #ffffff; --text: #1f2937; --muted: #6b7280; --line: #e5e7eb; --link: #c2416b;
-  --card: #f9fafb; --chip: #fde7ef; --chip-text: #a3264f; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #111318; --text: #e5e7eb; --muted: #9ca3af; --line: #2a2f3a; --link: #ed93b1;
-    --card: #181b22; --chip: #3a1d29; --chip-text: #f4c0d1; }
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text);
-  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px; }
-header { border-bottom: 1px solid var(--line); }
-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; }
-.brand img { border-radius: 8px; }
-nav { display: flex; gap: 16px; font-size: 15px; }
-nav a { color: var(--muted); text-decoration: none; }
-nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
-a { color: var(--link); overflow-wrap: anywhere; }
-h1 { font-size: 30px; line-height: 1.2; margin: 32px 0 6px; }
-h2 { font-size: 19px; line-height: 1.35; margin: 32px 0 8px; }
-.updated { color: var(--muted); margin: 0 0 24px; }
-ul, ol { padding-left: 22px; }
-li { margin: 6px 0; }
-.links { list-style: none; padding: 0; margin: 28px 0; display: grid; gap: 10px; }
-.links a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
-  color: var(--text); text-decoration: none; font-weight: 600; }
-footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 40px; color: var(--muted); font-size: 14px; }
-footer p { margin: 4px 0; }
-.home-hero { text-align: center; padding: 28px 0 4px; }
-.banner { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 500; border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.18); }
-.home-hero h1 { font-size: 36px; margin: 26px 0 6px; }
-.tagline { color: var(--muted); font-size: 18px; margin: 0; }
-.soon { display: inline-block; margin: 16px 0 0; padding: 6px 14px; border-radius: 999px;
-  background: var(--chip); color: var(--chip-text); font-size: 14px; font-weight: 600; }
-.lead { font-size: 17px; }
-.features { list-style: none; padding: 0; margin: 22px 0 8px; display: grid; gap: 16px;
-  grid-template-columns: repeat(3, 1fr); }
-.feature { margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
-.feature img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 10px; }
-.feature h3 { font-size: 17px; line-height: 1.3; margin: 14px 0 4px; }
-.feature p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
-@media (max-width: 640px) {
-  .home-hero h1 { font-size: 30px; }
-  .features { grid-template-columns: 1fr; }
-  .feature { display: grid; grid-template-columns: 38% 1fr; gap: 14px; align-items: center; }
-  .feature h3 { margin-top: 0; }
-}
-</style>
+<script src="home.js?v=c870f231" defer></script>
+<noscript><style>[data-play],[data-start],.chips{display:none}</style></noscript>
 </head>
-<body>
-<header><div class="wrap">
-  <a class="brand" href="./"><img src="icon.png" width="32" height="32" alt="">Brain Brawl</a>
-  <nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="delete-account.html">Delete account</a></nav>
+<body class="home">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top"><img src="icon.png" width="40" height="40" alt="">Brain Brawl</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#games">Games</a>
+    <a href="#questions">Questions</a>
+    <a href="#support">Support</a>
+  </nav>
+  <a class="btn btn-small" href="#play" data-play>Try a round</a>
 </div></header>
-<main class="wrap">
-<div class="home-hero">
-  <img class="banner" src="images/banner.webp" width="1024" height="500" alt="Brain Brawl: who is the smartest? You against a friend.">
-  <h1>Brain Brawl</h1>
-  <p class="tagline">Quick brain games you play against your friends.</p>
-  <p class="soon">Coming soon to Google Play and the App Store</p>
-</div>
-<h2>What is Brain Brawl?</h2>
-<p class="lead">Brain Brawl is a free-to-download mobile game of quick brain challenges: speed, memory, logic and maths. Make a room, share its code with your friends, and everyone plays the same puzzle on the same clock. The highest score takes the bragging rights.</p>
-<ul class="features">
-  <li class="feature">
-    <img src="images/shot-room.webp" width="540" height="960" loading="lazy" alt="A multiplayer room showing its code, with Copy and Share buttons">
-    <div><h3>Challenge your friends</h3><p>Create a room and share its code. Up to 4 players get the same puzzle at the same time, live.</p></div>
-  </li>
-  <li class="feature">
-    <img src="images/shot-games.webp" width="540" height="960" loading="lazy" alt="The games list, grouped into speed, judgement, calculation and observation">
-    <div><h3>18 quick brain games</h3><p>Speed, memory, logic and maths, in rounds of a minute or two. Easy to learn, hard to master.</p></div>
-  </li>
-  <li class="feature">
-    <img src="images/shot-daily.webp" width="540" height="960" loading="lazy" alt="The daily puzzle screen with the day’s challenge">
-    <div><h3>A new puzzle every day</h3><p>Everyone plays the same game each day, and the daily standings show who came out on top.</p></div>
-  </li>
-</ul>
-<h2>Support</h2>
-<p>For help with your account, purchases or anything else, email <a href="mailto:support@brainbrawl.app">support@brainbrawl.app</a>. You can also use Contact support in the Settings of the app.</p>
-<h2>Emails from Brain Brawl</h2>
-<p>We only email you about your account, and only when you ask: a link to confirm your email address when you sign up, and a code when you reset your password. These emails come from <strong>noreply@brainbrawl.app</strong>. We do not send newsletters or ads by email.</p>
-<ul class="links">
-  <li><a href="privacy.html">Privacy Policy</a></li>
-  <li><a href="terms.html">Terms of Service</a></li>
-  <li><a href="delete-account.html">Delete your account</a></li>
-</ul>
+<main id="main">
+<section class="hero" id="top">
+  <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+    <linearGradient id="blue" x1="1" y1="0" x2="0" y2="0.3"><stop offset="0" stop-color="#0c2384"/><stop offset="0.55" stop-color="#1c5bd8"/><stop offset="1" stop-color="#38a6ff"/></linearGradient>
+  </defs></svg>
+  <svg class="split split-wide" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="792,-10 748,232 772,252 716,486 744,506 690,742 716,760 664,1010 1000,1010 1000,-10" fill="url(#blue)"/>
+    <polyline class="bolt-glow" points="792,-10 748,232 772,252 716,486 744,506 690,742 716,760 664,1010"/><polyline class="bolt-edge" points="792,-10 748,232 772,252 716,486 744,506 690,742 716,760 664,1010"/><polyline class="bolt" points="792,-10 748,232 772,252 716,486 744,506 690,742 716,760 664,1010"/>
+  </svg>
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <h1 class="logo-type">Who’s the <em>smartest</em> in your group chat?</h1>
+      <p>Brain Brawl turns quick brain games into a party. Make a room, share the code, and play your friends on the same puzzle and the same clock.</p>
+      
+      <p class="hero-actions">
+        <a class="btn" href="#play" data-play>Play a 20-second round</a>
+        <span class="soon">Coming soon to iPhone and Android</span>
+      </p>
+    </div>
+    <div class="arena" id="play">
+      <svg class="split split-tall" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="1010,20 700,120 742,168 520,380 585,420 440,690 500,724 400,1010 1010,1010" fill="url(#blue)"/>
+    <polyline class="bolt-glow" points="1010,20 700,120 742,168 520,380 585,420 440,690 500,724 400,1010"/><polyline class="bolt-edge" points="1010,20 700,120 742,168 520,380 585,420 440,690 500,724 400,1010"/><polyline class="bolt" points="1010,20 700,120 742,168 520,380 585,420 440,690 500,724 400,1010"/>
+  </svg>
+      <div class="fighter you"><img src="images/fighter-you.svg" width="320" height="470" alt=""><b>YOU</b></div>
+      <div class="fighter friend"><img src="images/fighter-friend.svg" width="320" height="470" alt=""><b>FRIEND</b></div>
+      <div class="phone demo" id="demo">
+        <div class="demo-screen">
+          <div class="hud">
+            <dl><div><dt>Right</dt><dd data-right>0</dd></div><div><dt>Board</dt><dd data-board>1</dd></div><div><dt>Streak</dt><dd data-streak>0</dd></div></dl>
+            <div class="clock"><i><b data-bar></b></i><span data-time>20s</span></div>
+            <p>Which color appears most?</p>
+          </div>
+          <div class="board" data-grid aria-hidden="true"></div>
+          <div class="answers" role="group" aria-label="Your answer">
+            <button type="button" data-color="0" aria-label="Blue" disabled></button>
+            <button type="button" data-color="1" aria-label="Red" disabled></button>
+            <button type="button" data-color="2" aria-label="Green" disabled></button>
+            <button type="button" data-color="3" aria-label="Yellow" disabled></button>
+          </div>
+          <div class="demo-card" data-card aria-live="polite"><div>
+            <h2 data-card-title>Color Census</h2>
+            <p data-card-text>Tap the color that fills the most squares. You have 20 seconds.</p>
+            <button type="button" class="btn" data-start>Play</button>
+            <button type="button" class="btn btn-plain" data-share hidden>Send it to a friend</button>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="how" id="how"><div class="wrap">
+  <h2><span>One code.</span> <span>One puzzle.</span> <span>One winner.</span></h2>
+  <ol class="steps">
+    <li><div><h3>Make a room</h3><p>Pick a game and drop the 6-digit code in your group chat. Up to 4 of you can play.</p></div><div class="phone"><img src="images/shot-room.webp" width="640" height="1391" loading="lazy" decoding="async" alt="A room in Brain Brawl with its code, 321 419, and three players waiting to start"></div></li>
+    <li><div><h3>Play the same puzzle</h3><p>Everyone starts together, on their own phone, with the same puzzle and the same clock.</p></div><div class="phone"><img src="images/shot-play.webp" width="640" height="1391" loading="lazy" decoding="async" alt="A Color Census round: a board of colored squares and four color buttons"></div></li>
+    <li><div><h3>Settle it</h3><p>The highest score wins. The others will ask for a rematch.</p></div><div class="phone"><img src="images/shot-results.webp" width="640" height="1391" loading="lazy" decoding="async" alt="The final standings of a room, with Mia first, Alex second and Leo third"></div></li>
+  </ol>
+</div></section>
+<section class="games" id="games"><div class="wrap">
+  <div class="games-head">
+    <h2>18 games. You’ll be the best at one of them.</h2>
+    <p>Easy to learn, hard to master, and most take a minute or two.</p>
+  </div>
+  <div class="chips" role="group" aria-label="Show games by skill">
+    <button type="button" aria-pressed="true" data-skill="">All games</button>
+    <button type="button" aria-pressed="false" data-skill="Speed">Speed</button>
+    <button type="button" aria-pressed="false" data-skill="Judgement">Judgement</button>
+    <button type="button" aria-pressed="false" data-skill="Calculation">Calculation</button>
+    <button type="button" aria-pressed="false" data-skill="Observation">Observation</button>
+    <button type="button" aria-pressed="false" data-skill="Memory">Memory</button>
+  </div>
+  <ul class="game-list">
+    <li data-skills="Calculation Accuracy"><span class="tile"><img src="images/games/calculadle.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span><h3>Calculadle</h3><p>Find the hidden numbers</p></li>
+    <li data-skills="Memory Accuracy"><span class="tile"><img src="images/games/capture-the-flag.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span><h3>Capture the Flag</h3><p>Memorize the bombs, find the safe path</p></li>
+    <li data-skills="Judgement Accuracy"><span class="tile"><img src="images/games/chameleon.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span><h3>Chameleon</h3><p>Don’t trust the words</p></li>
+    <li data-skills="Judgement"><span class="tile"><img src="images/games/colony.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span><h3>Colony</h3><p>One troop for every territory</p></li>
+    <li data-skills="Observation"><span class="tile"><svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><rect x="8" y="8" width="25" height="25" rx="4" fill="#E24B4A"/><rect x="35.5" y="8" width="25" height="25" rx="4" fill="#1D9E75"/><rect x="63" y="8" width="25" height="25" rx="4" fill="#378ADD"/><rect x="8" y="35.5" width="25" height="25" rx="4" fill="#1D9E75"/><rect x="35.5" y="35.5" width="25" height="25" rx="4" fill="#1D9E75"/><rect x="63" y="35.5" width="25" height="25" rx="4" fill="#378ADD"/><rect x="8" y="63" width="25" height="25" rx="4" fill="#E24B4A"/><rect x="35.5" y="63" width="25" height="25" rx="4" fill="#1D9E75"/><rect x="63" y="63" width="25" height="25" rx="4" fill="#378ADD"/></svg></span><h3>Color Census</h3><p>Spot the biggest color at a glance</p></li>
+    <li data-skills="Judgement Accuracy"><span class="tile"><img src="images/games/color-flip.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span><h3>Color Flip</h3><p>Flip the switch to match every ring</p></li>
+    <li data-skills="Memory"><span class="tile"><img src="images/games/concentration.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span><h3>Concentration</h3><p>Memorize the board, match every pair</p></li>
+    <li data-skills="Speed Accuracy"><span class="tile"><img src="images/games/echo-trace.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span><h3>Echo Trace</h3><p>Watch the order, echo it back</p></li>
+    <li data-skills="Calculation Accuracy"><span class="tile"><img src="images/games/equation-fix.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span><h3>Equation Fix</h3><p>Fill in the operators, fix the equation</p></li>
+    <li data-skills="Observation Accuracy"><span class="tile"><img src="images/games/flash-eye.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span><h3>Flash Eye</h3><p>Spot the answer card in a flash</p></li>
+    <li data-skills="Observation Accuracy"><span class="tile"><img src="images/games/match-up.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span><h3>Match Up</h3><p>Spot the matches, clear the board</p></li>
+    <li data-skills="Memory"><span class="tile"><img src="images/games/memodoku.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span><h3>Memodoku</h3><p>Sudoku meets the memory game</p></li>
+    <li data-skills="Calculation"><span class="tile"><img src="images/games/mental-math.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span><h3>Mental Math</h3><p>Cool head, quick numbers</p></li>
+    <li data-skills="Speed Observation Accuracy"><span class="tile"><img src="images/games/order-up.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span><h3>Order Up</h3><p>Blue up, red down, beat the clock</p></li>
+    <li data-skills="Speed Accuracy"><span class="tile"><img src="images/games/perfect-x.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span><h3>Perfect X</h3><p>Quick maths, make the target sum</p></li>
+    <li data-skills="Speed Judgement Accuracy"><span class="tile"><img src="images/games/quick-flick.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span><h3>Quick Flick</h3><p>Follow blue, oppose pink, fast</p></li>
+    <li data-skills="Memory Accuracy"><span class="tile"><img src="images/games/spin-recall.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span><h3>Spin Recall</h3><p>Memorize the blues, survive the spin</p></li>
+    <li data-skills="Calculation Accuracy"><span class="tile"><img src="images/games/sum-rush.webp" width="96" height="96" loading="lazy" decoding="async" alt=""></span><h3>Sum Rush</h3><p>Quick maths under the clock</p></li>
+  </ul>
+</div></section>
+<section class="solo"><div class="wrap">
+  <div class="solo-text">
+    <h2>Nobody online? Play anyway.</h2>
+    <div class="tabs" role="tablist" aria-label="Playing on your own" aria-orientation="vertical">
+      <button type="button" role="tab" id="tab-daily" aria-controls="panel-daily" aria-selected="true"><strong>A new puzzle every day</strong><span>Everyone gets the same game, the same settings and one run. See where you land in the daily standings, and keep your streak alive for coin gifts.</span></button>
+      <button type="button" role="tab" id="tab-creator" aria-controls="panel-creator" aria-selected="false" tabindex="-1"><strong>Beat the creator</strong><span>Every game has a hardest setup and a perfect score of 4,000. Go and get it.</span></button>
+      <button type="button" role="tab" id="tab-solo" aria-controls="panel-solo" aria-selected="false" tabindex="-1"><strong>Practice where nobody sees</strong><span>Play any game on your own, with your own settings. Solo games work offline too.</span></button>
+      <button type="button" role="tab" id="tab-pick" aria-controls="panel-pick" aria-selected="false" tabindex="-1"><strong>Let the app choose</strong><span>Games are sorted by the skill they test. Can’t decide? Tap Surprise me.</span></button>
+    </div>
+  </div>
+  <div class="panels">
+    <div class="phone" role="tabpanel" id="panel-daily" aria-labelledby="tab-daily"><img src="images/shot-daily.webp" width="640" height="1391" loading="lazy" decoding="async" alt="The daily puzzle screen: today’s challenge is Chameleon, 2 minutes, one run a day"></div>
+    <div class="phone" role="tabpanel" id="panel-creator" aria-labelledby="tab-creator" data-off><img src="images/shot-creator.webp" width="640" height="1391" loading="lazy" decoding="async" alt="A large Colony board on its hardest setup, half solved"></div>
+    <div class="phone" role="tabpanel" id="panel-solo" aria-labelledby="tab-solo" data-off><img src="images/shot-solo.webp" width="640" height="1391" loading="lazy" decoding="async" alt="A Color Flip game: blue and pink rings moving toward two switches"></div>
+    <div class="phone" role="tabpanel" id="panel-pick" aria-labelledby="tab-pick" data-off><img src="images/shot-games.webp" width="640" height="1391" loading="lazy" decoding="async" alt="The Games tab with a Surprise me button and games grouped by skill"></div>
+  </div>
+</div></section>
+<section class="fair"><div class="wrap">
+  <div class="fair-head">
+    <h2>Nobody can buy a win.</h2>
+    <div class="sacchi"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="M108,150 C128,160 150,178 160,198 C146,198 122,184 102,164 Z" fill="#3B82F6"></path><path d="M100,156 C112,172 124,188 128,200 C118,198 104,184 94,168 Z" fill="#10B981"></path><path d="M114,146 C136,150 160,162 172,176 C158,180 132,170 108,158 Z" fill="#FBBF24"></path><path d="M95,40 C88,30 86,18 90,8 C98,16 102,28 101,38 Z" fill="#C2366A"></path><path d="M102,38 C102,24 108,12 118,6 C118,18 112,30 106,40 Z" fill="#C2366A"></path><path d="M107,42 C114,32 124,26 134,26 C128,36 118,42 110,45 Z" fill="#C2366A"></path><path d="M90,8 C93,11 96,15 98,19 C95,18 92,15 90,8 Z" fill="#FBBF24"></path><path d="M118,6 C117,10 115,14 113,17 C113,13 115,9 118,6 Z" fill="#FBBF24"></path><ellipse cx="100" cy="128" rx="50" ry="50" fill="#E5487A"></ellipse><circle cx="100" cy="80" r="46" fill="#E5487A"></circle><path d="M58,104 C50,140 66,172 100,178 C76,170 62,146 66,112 Z" fill="#C93A67" opacity="0.55"></path><ellipse cx="100" cy="138" rx="33" ry="34" fill="#FDD5E0"></ellipse><circle cx="83" cy="79" r="19" fill="#FFEAF0"></circle><circle cx="117" cy="79" r="19" fill="#FFEAF0"></circle><circle cx="70" cy="96" r="7" fill="#F05A8A" opacity="0.45"></circle><circle cx="130" cy="96" r="7" fill="#F05A8A" opacity="0.45"></circle><g><ellipse cx="87" cy="79" rx="8" ry="10" fill="#1F2937"></ellipse><circle cx="90" cy="75" r="3.2" fill="#FFFFFF"></circle><circle cx="84.5" cy="83" r="1.5" fill="#FFFFFF"></circle></g><g><ellipse cx="119" cy="79" rx="8" ry="10" fill="#1F2937"></ellipse><circle cx="122" cy="75" r="3.2" fill="#FFFFFF"></circle><circle cx="116.5" cy="83" r="1.5" fill="#FFFFFF"></circle></g><path d="M89,102 C92,113 108,113 111,102 C106,108 94,108 89,102 Z" fill="#E08A0B"></path><path d="M100,85 C112,85 118,92 117,101 C116,110 108,116 102,123 C101,118 100,116 97,114 C90,110 83,106 83,99 C83,91 89,85 100,85 Z" fill="#FBBF24"></path><path d="M88,90 C92,86 108,86 112,90 C108,92 92,92 88,90 Z" fill="#FFE7A3"></path><ellipse cx="82" cy="177" rx="4" ry="3.2" fill="#F59E0B"></ellipse><ellipse cx="88" cy="178" rx="4" ry="3.2" fill="#F59E0B"></ellipse><ellipse cx="94" cy="177" rx="4" ry="3.2" fill="#F59E0B"></ellipse><ellipse cx="106" cy="177" rx="4" ry="3.2" fill="#F59E0B"></ellipse><ellipse cx="112" cy="178" rx="4" ry="3.2" fill="#F59E0B"></ellipse><ellipse cx="118" cy="177" rx="4" ry="3.2" fill="#F59E0B"></ellipse><g transform="translate(62 112) rotate(12) scale(-1 1)"><path d="M0,0 C15,3 21,28 16,50 C13,61 6,67 0,65 C-8,62 -11,51 -11,39 C-11,21 -8,5 0,0 Z" fill="#3B82F6"></path><path d="M-2,8 C6,10 9,26 6,40 C4,46 0,46 -2,42 C-5,32 -5,16 -2,8 Z" fill="#7DB3FA"></path><path d="M-11,42 C-9,57 -2,66 2,65 C9,63 14,58 16,50 C9,57 -1,56 -11,42 Z" fill="#10B981"></path></g><g class="wing"><g transform="translate(138 112) rotate(-95) scale(0.9 0.9)"><path d="M0,0 C15,3 21,28 16,50 C13,61 6,67 0,65 C-8,62 -11,51 -11,39 C-11,21 -8,5 0,0 Z" fill="#3B82F6"></path><path d="M-2,8 C6,10 9,26 6,40 C4,46 0,46 -2,42 C-5,32 -5,16 -2,8 Z" fill="#7DB3FA"></path><path d="M-11,42 C-9,57 -2,66 2,65 C9,63 14,58 16,50 C9,57 -1,56 -11,42 Z" fill="#10B981"></path></g></g></svg></div>
+  </div>
+  <dl>
+    <div><dt>Same settings for everyone</dt><dd>The whole room plays the same game on the same clock. Premium never adds a point.</dd></div>
+    <div><dt>Real people only</dt><dd>No bots fill the empty seats. If you won, you beat someone you know.</dd></div>
+    <div><dt>Coins you can earn</dt><dd>A seat in a room costs coins. You get them from the daily wheel, your streak and the standings. You can buy a pack too, but you don’t have to.</dd></div>
+    <div><dt>No ads in the middle of a fight</dt><dd>Free players see a short ad between some solo games. Never in a room, and never in the daily puzzle.</dd></div>
+  </dl>
+</div></section>
+<section class="questions" id="questions"><div class="wrap">
+  <h2>Before you ask</h2>
+  <div class="faq">
+    <details open><summary>When can I get it?</summary><p>Soon. We’re testing it on iPhone and Android now. Join <a href="https://t.me/brainbrawlapp">our Telegram channel</a> and you’ll hear on launch day.</p></details>
+    <details><summary>Is it free?</summary><p>Yes. It’s free to download, and every game can be played without paying. Premium removes the ads and opens harder modes and more settings. Coin packs are optional.</p></details>
+    <details><summary>Can iPhone and Android friends play together?</summary><p>Yes. A room has 2 to 4 players, each on their own phone, and the code works on both.</p></details>
+    <details><summary>Do I need the internet?</summary><p>For rooms and the daily puzzle, yes. Solo games work offline.</p></details>
+    <details><summary>Do I need an account?</summary><p>Yes, so your coins and your streak stay yours. Sign in with Google, Apple or your email.</p></details>
+    <details><summary>How do I delete my account?</summary><p>In the app’s Settings, or by email. <a href="delete-account.html">Here are the steps</a>.</p></details>
+  </div>
+</div></section>
+<section class="support" id="support"><div class="wrap">
+  <div>
+    <h2>Support</h2>
+    <p>For help with your account, purchases or anything else, email <a href="mailto:support@brainbrawl.app">support@brainbrawl.app</a>. You can also use Contact support in the Settings of the app.</p>
+  </div>
+  <div>
+    <h2>Emails from Brain Brawl</h2>
+    <p>We only email you about your account, and only when you ask: a link to confirm your email address when you sign up, and a code when you reset your password. These emails come from <strong>noreply@brainbrawl.app</strong>. We do not send newsletters or ads by email.</p>
+  </div>
+</div></section>
+<section class="last" id="get">
+  <svg class="split split-wide" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="720,-10 676,240 702,268 640,500 668,530 606,760 632,786 580,1010 1000,1010 1000,-10" fill="url(#blue)"/>
+    <polyline class="bolt-glow" points="720,-10 676,240 702,268 640,500 668,530 606,760 632,786 580,1010"/><polyline class="bolt-edge" points="720,-10 676,240 702,268 640,500 668,530 606,760 632,786 580,1010"/><polyline class="bolt" points="720,-10 676,240 702,268 640,500 668,530 606,760 632,786 580,1010"/>
+  </svg>
+  <div class="wrap">
+    <div>
+    <h2 class="logo-type">Your group chat needs a <em>winner</em>.</h2>
+    <p>Brain Brawl is coming soon to iPhone and Android.</p>
+    <p><a class="btn" href="https://t.me/brainbrawlapp">Tell me on launch day</a></p>
+    <p class="small">Opens our Telegram channel.</p>
+    </div>
+    <div class="sacchi"><svg class="split split-tall" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="1010,60 690,190 735,240 480,480 540,530 360,790 410,830 300,1010 1010,1010" fill="url(#blue)"/>
+    <polyline class="bolt-glow" points="1010,60 690,190 735,240 480,480 540,530 360,790 410,830 300,1010"/><polyline class="bolt-edge" points="1010,60 690,190 735,240 480,480 540,530 360,790 410,830 300,1010"/><polyline class="bolt" points="1010,60 690,190 735,240 480,480 540,530 360,790 410,830 300,1010"/>
+  </svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="M108,150 C128,160 150,178 160,198 C146,198 122,184 102,164 Z" fill="#3B82F6"></path><path d="M100,156 C112,172 124,188 128,200 C118,198 104,184 94,168 Z" fill="#10B981"></path><path d="M114,146 C136,150 160,162 172,176 C158,180 132,170 108,158 Z" fill="#FBBF24"></path><g transform="translate(62 112) rotate(150) scale(-1 1)"><path d="M0,0 C15,3 21,28 16,50 C13,61 6,67 0,65 C-8,62 -11,51 -11,39 C-11,21 -8,5 0,0 Z" fill="#3B82F6"></path><path d="M-2,8 C6,10 9,26 6,40 C4,46 0,46 -2,42 C-5,32 -5,16 -2,8 Z" fill="#7DB3FA"></path><path d="M-11,42 C-9,57 -2,66 2,65 C9,63 14,58 16,50 C9,57 -1,56 -11,42 Z" fill="#10B981"></path></g><path d="M95,40 C88,30 86,18 90,8 C98,16 102,28 101,38 Z" fill="#C2366A"></path><path d="M102,38 C102,24 108,12 118,6 C118,18 112,30 106,40 Z" fill="#C2366A"></path><path d="M107,42 C114,32 124,26 134,26 C128,36 118,42 110,45 Z" fill="#C2366A"></path><path d="M90,8 C93,11 96,15 98,19 C95,18 92,15 90,8 Z" fill="#FBBF24"></path><path d="M118,6 C117,10 115,14 113,17 C113,13 115,9 118,6 Z" fill="#FBBF24"></path><ellipse cx="100" cy="128" rx="50" ry="50" fill="#E5487A"></ellipse><circle cx="100" cy="80" r="46" fill="#E5487A"></circle><path d="M58,104 C50,140 66,172 100,178 C76,170 62,146 66,112 Z" fill="#C93A67" opacity="0.55"></path><ellipse cx="100" cy="138" rx="33" ry="34" fill="#FDD5E0"></ellipse><circle cx="83" cy="79" r="19" fill="#FFEAF0"></circle><circle cx="117" cy="79" r="19" fill="#FFEAF0"></circle><circle cx="70" cy="96" r="7" fill="#F05A8A" opacity="0.45"></circle><circle cx="130" cy="96" r="7" fill="#F05A8A" opacity="0.45"></circle><path d="M76,81 Q84,69 92,81" stroke="#1F2937" stroke-width="4.5" stroke-linecap="round" fill="none"></path><path d="M108,81 Q116,69 124,81" stroke="#1F2937" stroke-width="4.5" stroke-linecap="round" fill="none"></path><path d="M89,104 C92,124 108,124 111,104 C105,108 95,108 89,104 Z" fill="#E08A0B"></path><ellipse cx="100" cy="114" rx="6" ry="4" fill="#F87171"></ellipse><path d="M100,86 C110,86 116,91 115,98 C114,103 108,106 100,110 C92,106 86,103 85,98 C84,91 90,86 100,86 Z" fill="#FBBF24"></path><path d="M88,90 C92,86 108,86 112,90 C108,92 92,92 88,90 Z" fill="#FFE7A3"></path><ellipse cx="82" cy="177" rx="4" ry="3.2" fill="#F59E0B"></ellipse><ellipse cx="88" cy="178" rx="4" ry="3.2" fill="#F59E0B"></ellipse><ellipse cx="94" cy="177" rx="4" ry="3.2" fill="#F59E0B"></ellipse><ellipse cx="106" cy="177" rx="4" ry="3.2" fill="#F59E0B"></ellipse><ellipse cx="112" cy="178" rx="4" ry="3.2" fill="#F59E0B"></ellipse><ellipse cx="118" cy="177" rx="4" ry="3.2" fill="#F59E0B"></ellipse><g class="wing"><g transform="translate(138 112) rotate(-150) scale(1 1)"><path d="M0,0 C15,3 21,28 16,50 C13,61 6,67 0,65 C-8,62 -11,51 -11,39 C-11,21 -8,5 0,0 Z" fill="#3B82F6"></path><path d="M-2,8 C6,10 9,26 6,40 C4,46 0,46 -2,42 C-5,32 -5,16 -2,8 Z" fill="#7DB3FA"></path><path d="M-11,42 C-9,57 -2,66 2,65 C9,63 14,58 16,50 C9,57 -1,56 -11,42 Z" fill="#10B981"></path></g></g></svg></div>
+  </div>
+</section>
 </main>
-<footer><div class="wrap">
-  <p>Questions? Email <a href="mailto:support@brainbrawl.app">support@brainbrawl.app</a>.</p>
-  <p>© 2026 Sacchirro Studio</p>
+<footer class="bottom"><div class="wrap">
+  <div class="foot-brand">
+    <a class="brand" href="#top"><img src="icon.png" width="40" height="40" alt="">Brain Brawl</a>
+    <p>Quick brain games you play against your friends.</p>
+  </div>
+  <nav aria-label="Footer">
+    <div><h2>The game</h2>
+      <a href="#how">How it works</a>
+      <a href="#games">All 18 games</a>
+      <a href="#questions">Questions</a></div>
+    <div><h2>Help</h2>
+      <a href="#support">Support</a>
+      <a href="delete-account.html">Delete your account</a>
+      <a href="https://t.me/brainbrawlapp">Telegram channel</a></div>
+    <div><h2>Legal</h2>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a></div>
+  </nav>
+  <p class="foot-line"><span>Questions? Email <a href="mailto:support@brainbrawl.app">support@brainbrawl.app</a></span> <span>© 2026 Sacchirro Studio</span></p>
 </div></footer>
 </body>
 </html>
